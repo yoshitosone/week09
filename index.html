@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザー登録フォーム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    <div class="bg-white rounded-lg shadow max-w-md w-full p-8">
+        <h1 class="text-2xl font-bold mb-6 text-center">ユーザー登録</h1>
+    
+    <form id="signupForm" class="space-y-4" novalidate>
+
+        <div>
+            <label for="username" class="block text-sm font-medium text-gray-700 mb-1">
+                お名前
+            </label>
+            <input 
+                type="text"
+                id="username"
+                required
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="山田 太郎"
+            >
+            <p id="usernameError" class="text-sm text-red-600 mt-1"></p>
+        </div>
+
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+                メールアドレス
+            </label>
+            <input 
+                type="email"
+                id="email"
+                required
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="example@example.com"
+            >
+            <p id="emailError" class="text-sm text-red-600 mt-1"></p>
+        </div>
+
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
+                パスワード(8文字以上)
+            </label>
+            <input 
+                type="password"
+                id="password"
+                required
+                minlength="8"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+            <p id="passwordError" class="text-sm text-red-600 mt-1"></p>
+        </div>
+
+        <div>
+            <label for="passwordConfirm" class="block text-sm font-medium text-gray-700 mb-1">
+                パスワード（確認用）
+            </label>
+            <input 
+                type="password"
+                id="passwordConfirm"
+                required
+                minlength="8"
+                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+            <p id="passwordConfirmError" class="text-sm text-red-600 mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-2">
+        
+            <input 
+                type="checkbox"
+                id="agree"
+                required
+                class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+            >
+            <label for="agree" class="text-sm text-gray-700">
+                利用規約に同意する
+            </label>
+            <p id="agreeError" class="text-sm text-red-600 mt-1"></p>
+        </div>
+
+        <p id="message" class="text-sm font-medium"></p>
+
+        <button 
+            type="submit"
+            class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition-colors">
+            登録する
+        </button>
+    </form>
+
+<script>
+    const form = document.getElementById('signupForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const agree = document.getElementById("agree").checked;
+        const passwordConfirm = document.getElementById("passwordConfirm").value;
+
+        //各エラー欄を一旦クリア
+        document.getElementById("usernameError").textContent = "";
+        document.getElementById("emailError").textContent = "";
+        document.getElementById("passwordError").textContent = "";
+        document.getElementById("passwordConfirmError").textContent = "";
+        document.getElementById("agreeError").textContent = "";
+        message.textContent = ""; //メッセージ欄もクリア
+
+        let hasError = false;
+
+        if (username === "") {
+            document.getElementById("usernameError").textContent = "お名前を入力してください。";
+            hasError = true;
+        }
+
+        //メール：空チェック＋形式チェック
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "") {
+            document.getElementById("emailError").textContent = "メールアドレスを入力してください。";
+            hasError = true;
+        }
+        else if (!emailPattern.test(email)) {
+            document.getElementById("emailError").textContent = "有効なメールアドレスを入力してください。";
+            hasError = true;
+        }
+
+        //パスワード一致チェック
+        if (password.length < 8) {
+            document.getElementById("passwordError").textContent = "パスワードは8文字以上である必要があります。";
+            hasError = true;
+        }
+
+        if (password !== passwordConfirm){
+            document.getElementById("passwordConfirmError").textContent = "パスワードが一致しません。";
+            hasError = true;
+        }
+
+        if (!agree) {
+            document.getElementById("agreeError").textContent = "利用規約に同意してください。";
+            hasError = true;
+        }
+
+        if (hasError) {
+            return; //何かエラーがあれば、ここでまとめて止める
+        }
+
+        message.textContent = "登録が完了しました";
+        message.className = "text-sm font-medium text-green-600";
+        
+        form.reset(); //フォームリセット
+    });
+</script>
+</div>
+</body>
+</html>
